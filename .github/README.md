@@ -1,69 +1,111 @@
-# ENTSO-E Network Code Profiles Application Profiles Library
+# ENTSO-E Network Code Application Profile Library (NC-AP)
 
-# Overview
-This library contains all applications profiles for  Network Code Profiles (NCP) organised in a folder structure. The application profiles consist of vocabulary schemas (RDFS) and constraints (SHACL) derived from the information model in UML available on the [ENTSO-E CGMES Library](https://www.entsoe.eu/data/cim/cim-for-grid-models-exchange/#_ENTSO_E_CGMES_Extension_and_Profile).
+This repository holds the machine-readable **Application Profiles (AP)** for the ENTSO-E **Network Code Profiles (NCP)**. Each profile consists of:
 
-For each release the repository has PROF, RDFS and SHACL packages which contain machine readable artifacts. PROF contains the description of the profiles; RDFS is the RDF schemas and SHACL is the SHACL based constraints. 
+- a **vocabulary** in RDF Schema (RDFS): classes, attributes, datatypes and multiplicities;
+- **constraints** in the Shapes Constraint Language (SHACL): the rules a dataset must satisfy;
+- a **profile descriptor** in the W3C Profiles Vocabulary (PROF), which ties the profile to its vocabulary, constraints, validation rules and specification.
 
-Enhanced versions of other previous release folders can be generated under request.
+The artefacts are derived from the UML information model and are published on the [ENTSO-E CGMES Library](https://www.entsoe.eu/data/cim/cim-for-grid-models-exchange/#_Network_Code__NC__profiles) under *Application Profiles Library*. The CGMES profiles are kept in a separate repository, [entsoe/application-profiles-library](https://github.com/entsoe/application-profiles-library).
 
+**Contents:** [Introduction](#introduction) · [RDFS](#rdf-schemas-rdfs) · [SHACL](#constraints-shacl) · [PROF](#profile-descriptors-prof) · [Feedback and contributing](#feedback-and-contributing) · [Licence](#licence)
 
-### How to provide feedback
-When importing any data contained in the repository, you might find bugs or issues to report. Please, open a GitHub issue and include your export log when applicable. Additionally, if needed, please write an email to [cim@entsoe.eu](cim@entsoe.eu).
+---
 
-Do not forget to read [CONTRIBUTING](https://github.com/entsoe/NC-AP/blob/main/.github/CONTRIBUTING.adoc) file.
+## Introduction
 
-### License
-Please, refer to the [LICENSE](https://github.com/entsoe/NC-AP/blob/main/LICENSE.txt) for more information on the open-source license collaboration framework of the repository.
+### Repository layout
 
-### Accreditations
-List of the people and organisations contributing to this repository.
+```
+NCP/
+├── RDFS/   <Profile>-AP-Voc-RDFS2020.rdf                      vocabularies
+├── SHACL/  <Profile>-AP-Con-Simple-SHACL.ttl                  generated from the RDFS
+│           <Profile>-AP-Con-Complex-SHACL.ttl                 written by experts
+│           NC-AP-Con-*-SHACL.ttl                              shared by all NC profiles
+│           Validation/<Profile>-AP-Con-Validation-SHACL.ttl   validation rules
+└── PROF/   <Profile>-AP-RDFS2020.rdf                          profile descriptors
+```
 
-- [@HarisVranaj](https://github.com/HarisVranaj) - ENTSO-E
-- [@griddigit-eu](https://github.com/griddigit-eu) - gridDigIt
+Each GitHub release attaches a zip of the whole library (`Application_Profiles_<tag>.zip`).
 
-# Introduction
+### Profiles
 
-ENTSO-E agreed to publish all application profiles in the Network Code Profiles (NCP) package, related RDFS (vocabulary) and SHACL (constraints) artifacts. All the material can be found on the CGMES Library under the Application Profiles Library tab.
+| Profile | Keyword | Vocabulary version |
+|---|---|---|
+| Assessed Element | AE | 2.4.1 |
+| Availability Schedule | AS | 2.4.0 |
+| Contingency | CO | 2.3.5 |
+| Dataset Metadata | DM | 3.0.2 |
+| Equipment Reliability | ER | 2.5.0 |
+| Grid Disturbance | GD | 2.2.5 |
+| Impact Assessment Matrix | IAM | 2.4.1 |
+| Monitoring Area | MA | 2.3.4 |
+| Object Registry | OR | 3.0.0 |
+| Power Schedule | PS | 2.5.0 |
+| Power System Project | PSP | 2.3.5 |
+| Remedial Action | RA | 2.5.0 |
+| Remedial Action Schedule | RAS | 2.4.1 |
+| Security Analysis Result | SAR | 2.5.1 |
+| Sensitivity Matrix | SM | 2.3.4 |
+| State Instruction Schedule | SIS | 2.5.0 |
+| Steady State Hypothesis Schedule | SHS | 1.1.1 |
+| Steady State Instruction | SSI | 2.5.0 |
 
-The application profiles are provided to facilitate the implementation of the profiles and related constraints as defined in different standards, e.g. IEC 61970-600-1:2021, IEC 61970-600-2:2021, IEC 61970-301 and other related 61970-45x series of profiles. 
+Versions are taken from `owl:versionInfo` in each vocabulary header. If this table and a header disagree, the header is correct.
 
-Note that the application profile serialization based on RDFS and RDF XML syntax is defined in IEC 61970-501:2006 (Ed1) and CIM XML serialization is defined in IEC 61970-552:2016. However, current implementations deviate from these standards due to various reasons. For additional information, please refer to the latest version of the [RDF-syntax User Guide](https://www.entsoe.eu/data/cim/cim-for-grid-models-exchange/#_ENTSO_E_CGMES_Extension_and_Profile) CGMES Library.
+### Standards
 
+The NC profiles build on the Common Information Model (CIM) defined in IEC 61970-301. The vocabularies are serialised as CIM RDF Schema according to IEC 61970-501:2006 (Ed1), and datasets are exchanged in the CIMXML format of IEC 61970-552:2016. Current implementations deviate from these standards in places. The deviations are documented in the latest RDF-Syntax User Guide on the [CGMES Library](https://www.entsoe.eu/data/cim/cim-for-grid-models-exchange/#_ENTSO_E_CGMES_Extension_and_Profile).
 
-# ENTSO-E GitHub Repository Structure
+### Versions and file names
 
-ENTSO-E offers the [NCP-application-profiles-library](https://github.com/entsoe/NC-AP) GitHub Repository storing all the published CIM (NCP) related artifacts.
+File names are meant for people to read. **Do not parse them for metadata.** Tools should read the version fields in each artefact's header instead (`owl:versionInfo`, `owl:versionIRI`, `dcterms:conformsTo`, `dcat:isVersionOf`, …) and use the PROF descriptors.
 
-This current document establishes in [section 6](# Application Profiles – File Naming Convention) the naming convention used for the artifacts in the application profiles library. However, in order to exploit git functionalities for version control, the artifacts in the main branch may not include the version number in the files’ name. Every time a change is done in a file, it must increase the version number but if one does this, git will not capture the changes as it needs the file name to be static. 
+File names on `main` deliberately contain no version number. Git tracks a file's history by its path, so a new version under the same name shows up as a readable diff, and proposed changes can be reviewed and merged normally. Released versions are available as [tags and releases](https://github.com/entsoe/NC-AP/releases).
 
-Regardless of the file naming convention used exclusively for human readability, all artifacts contain version fields in the dataset header (_dcat:isVersionOf_, _dcterms:conformsTo_, etc.) which shall be used for machine readability.
+### `dcterms:` prefix
 
-## Special Mentions
+All artefacts (RDFS, SHACL and PROF) use the prefix `dcterms:` for Dublin Core terms (`http://purl.org/dc/terms/`). Earlier releases used `dct:` for the same namespace. Only the prefix changed: RDF tools treat the two as identical, but text-based tooling that matches on `dct:` has to be updated. `dcterms:` is the prefix used by DCAT and most other W3C specifications.
 
-### Solving inconsistency in the use of dcterms ontology
+---
 
-All current releases of NCP, RDFS and SHACL artifacts are updated to replace the term _dct_ with the term _dcterms_. This is done because dct was initially use but later decided not to use. This change enhances consistency.
+## RDF Schemas (RDFS)
 
-# RDF schemas (RDFS)
-The RDFS 2020 export of the RDFS augmented version is based on IEC 61970-501:2006 (Ed1). The package contains RDFS for CGMES v3.0 and NC Profiles. These are the files which file name contains “Voc-RDFS2020”.
+The vocabularies are in [`NCP/RDFS`](../NCP/RDFS), one file per profile, with names ending in `-Voc-RDFS2020.rdf`. RDFS2020 is ENTSO-E's augmented export of the CIM RDF Schema of IEC 61970-501:2006 (Ed1). The RDF-Syntax User Guide describes the RDFS variants.
 
-## RDFS conventions and the RDFS ↔ SHACL division of responsibility
+### What the RDFS holds
 
-The RDFS2020 vocabulary is the **self-standing structural schema** of the exchange. It is serialised as flat RDF/XML — one `rdf:Description` per class or attribute, **no nested descriptions and no blank nodes** — and it defines:
+The RDFS is the **single source of truth for the structure** of a profile:
 
-- **Classes and attributes** — which classes exist and which attributes each class carries. This structural backbone lives here, and only here.
-- **The class ↔ attribute linkage**, expressed so that reused vocabularies are not altered:
-  - attributes **owned in a CIM namespace** (`https://cim4.eu/ns/dcatcim#`, `https://cim4.eu/ns/Metadata-European#`, `https://cim.ucaiug.io/ns#`, …) use **`rdfs:domain`** — CIM owns the term, so a strict domain is correct, even when the domain class is external (e.g. `dcatcim:preferredVersion rdfs:domain dcat:Dataset`);
-  - **reused external terms attached to a class of the same vocabulary** (`dcat:keyword` on `dcat:Dataset`, `rdf:subject`/`rdf:predicate`/`rdf:object` on `rdf:Statement`) also use **`rdfs:domain`** — the linkage stays inside the owner's own vocabulary, so it restates rather than alters the owner's intent (RDF Schema itself declares `rdfs:domain rdf:Statement` for the reification properties);
-  - **reused external terms attached to a foreign class** (`dcterms:`, `prov:`, `adms:` on `dcat:Dataset` or `dcatcim:Statements`) use **`schema:domainIncludes`** — schema.org's non-inferential counterpart to `rdfs:domain`, which records "expected on this class" **without** the RDFS entailment. Asserting `rdfs:domain` on a term the profile does not own is ontology hijacking (`dcterms:title rdfs:domain dcat:Dataset` would entail that every titled resource, including an ontology, is a `dcat:Dataset`); Dublin Core leaves these terms domain-free for exactly that reason. See [#92](https://github.com/entsoe/application-profiles-library/issues/92).
-  - **Exception**: `dcat:startDate` and `dcat:endDate` keep **`schema:domainIncludes`** although property and class share the `dcat:` namespace — DCAT itself declares `rdfs:domain dcterms:PeriodOfTime` for both, so asserting `rdfs:domain dcat:Dataset` would contradict the owner's own declaration. The general test is: `rdfs:domain` may only be asserted where it matches, or at least cannot conflict with, what the owning vocabulary declares.
-- **Simple, attribute-local constraints** — datatype (`cims:dataType`) and multiplicity (`cims:multiplicity`).
+- which classes exist and which attributes each class has;
+- which class each attribute belongs to (`rdfs:domain` or `schema:domainIncludes`, see below);
+- each attribute's datatype (`cims:dataType`) and multiplicity (`cims:multiplicity`).
 
-> **NB — BREAKING for `rdfs:domain`-driven tooling.** For reused external terms attached to a foreign class the linkage is now `schema:domainIncludes`, not `rdfs:domain`. Tooling that derives attribute-to-class membership must read both predicates. The `https://schema.org/` namespace is declared on the root `rdf:RDF` element.
+The files are flat RDF/XML: one `rdf:Description` per class or attribute, with no nesting and no blank nodes.
+
+The Simple SHACL (see [Constraints](#constraints-shacl)) is generated automatically from these files. **Structural information must therefore stay in the RDFS.** If a class, attribute or multiplicity were removed from the RDFS and only expressed in SHACL, the generator would no longer produce it. The same goes for any other tool that builds a schema from the vocabulary.
+
+### How attributes are linked to classes
+
+Which predicate is used depends on who owns the term:
+
+| Case | Predicate | Example |
+|---|---|---|
+| Term in a CIM-community namespace (IEC CIM `cim.ucaiug.io`, or the ENTSO-E/CIM4.eu extensions `cim4.eu`), even on an external class | `rdfs:domain` | `dcatcim:preferredVersion rdfs:domain dcat:Dataset` |
+| Reused external term on a class **of the same vocabulary** | `rdfs:domain` | `dcat:keyword` on `dcat:Dataset`; `rdf:subject` on `rdf:Statement` |
+| Reused external term on a **foreign** class | `schema:domainIncludes` | `dcterms:accessRights` on `dcat:Dataset` |
+| Exception: the owning vocabulary already declares a different domain | `schema:domainIncludes` | `dcat:startDate` / `dcat:endDate` (DCAT declares `rdfs:domain dcterms:PeriodOfTime`) |
+
+The rule of thumb is to assert `rdfs:domain` only where it matches, or at least cannot contradict, what the owning vocabulary declares. `rdfs:domain` causes inferences: `dcterms:title rdfs:domain dcat:Dataset` would make every resource with a title a `dcat:Dataset`. Asserting it on a term the profile does not own is known as ontology hijacking. `schema:domainIncludes` records "expected on this class" without that side effect. Background: [application-profiles-library#92](https://github.com/entsoe/application-profiles-library/issues/92).
+
+> [!IMPORTANT]
+> **Breaking change for tooling driven by `rdfs:domain`.** Reused external terms on foreign classes are now linked with `schema:domainIncludes`. Tools that work out which attributes belong to a class must read **both** predicates. The `https://schema.org/` namespace is declared on the root `rdf:RDF` element.
+
+<details>
+<summary>Example from the Dataset Metadata vocabulary (<code>DatasetMetadata-AP-Voc-RDFS2020.rdf</code>)</summary>
 
 ```xml
-<!-- reused external term on a same-vocabulary class — rdfs:domain restates the owner -->
+<!-- reused term, same-vocabulary class: rdfs:domain restates the owner -->
 <rdf:Description rdf:about="http://www.w3.org/ns/dcat#keyword">
   <cims:dataType rdf:resource="#String"/>
   <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
@@ -72,7 +114,7 @@ The RDFS2020 vocabulary is the **self-standing structural schema** of the exchan
   <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"/>
 </rdf:Description>
 
-<!-- reused external term on a foreign class — non-inferential class linkage, no hijacking -->
+<!-- reused term, foreign class: schema:domainIncludes, no inference -->
 <rdf:Description rdf:about="http://purl.org/dc/terms/accessRights">
   <cims:dataType rdf:resource="#URI"/>
   <schema:domainIncludes rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
@@ -81,37 +123,40 @@ The RDFS2020 vocabulary is the **self-standing structural schema** of the exchan
   <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"/>
 </rdf:Description>
 
-<!-- CIM-owned term — rdfs:domain stays -->
+<!-- term in a CIM-community namespace: rdfs:domain -->
 <rdf:Description rdf:about="https://cim4.eu/ns/Metadata-European#usedSettings">
   <cims:dataType rdf:resource="#URI"/>
   <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
   <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"/>
 </rdf:Description>
 ```
+</details>
 
-The **Simple** SHACL constraints are generated mechanically from this RDFS (cardinalities and datatypes), so the vocabulary is the single source of truth for the structure. It follows that the structure must not migrate into SHACL: removing structural information from the RDFS without an RDFS-expressible replacement breaks every tool that generates the Simple SHACL, or an exchange schema, from the vocabulary.
+---
 
-**SHACL** carries only what RDFS cannot express — the **Complex** and **Validation** constraints: value ranges, conditional and cross-attribute rules, cross-profile checks and SPARQL-based logic. SHACL is the validation layer; it does not hold the structural backbone.
+## Constraints (SHACL)
 
-| Layer | Holds | Examples |
-|---|---|---|
-| **RDFS** (vocabulary) | structure + simple attribute-local constraints | classes, attributes, class↔attribute linkage (`rdfs:domain` / `schema:domainIncludes`), `cims:dataType`, `cims:multiplicity` |
-| **Simple SHACL** | mechanical projection of the RDFS | cardinality and datatype shapes generated from the vocabulary |
-| **Complex / Validation SHACL** | what RDFS cannot express | value ranges, conditionals, cross-profile, SPARQL |
+The constraints are in [`NCP/SHACL`](../NCP/SHACL), published in Turtle. SHACL covers only what the RDFS cannot express.
 
-(The IEC 61970-501:Ed2 beta below explores moving these simple constraints fully into SHACL; the RDFS2020 files documented here keep them in the vocabulary.)
+| File | Contents |
+|---|---|
+| `<Profile>-AP-Con-Simple-SHACL.ttl` | Generated automatically from the RDFS: cardinality and datatype checks. |
+| `<Profile>-AP-Con-Complex-SHACL.ttl` | Written by experts: value ranges, conditional and cross-attribute rules, cross-profile checks. Rules come from the class and attribute descriptions and the profile specifications; many use SHACL-SPARQL. |
+| `DatasetMetadata-AP-Con-SHACL.ttl` | Simple and complex rules for Dataset Metadata in one file. |
+| `NC-AP-Con-*-SHACL.ttl` | Shared by all NC profiles: prefix declarations, class counts, common rules, `IdentifiedObject` string lengths. |
+| `Validation/<Profile>-AP-Con-Validation-SHACL.ttl` | Validation rules (`owl:versionIRI` under `https://ap-val.cim4.eu/`). |
 
-In addition a [beta version](https://github.com/entsoe/application-profiles-library/tree/main/CGMES/CurrentRelease/RDFS/Beta_501_Ed2_CD) of application profile based on RDFS specified in the draft IEC 61970-501:Ed2 (see subfolder CGMES\RDFS\Beta_501_Ed2_CD) is provided. The purpose of inclusion of the beta version in the distribution is to enable the review process. 
+OCL constraints are no longer provided or maintained.
 
-Please use these files only for information on the direction where RDFS will evolve in that standard and provide feedback that will be discussed in the standardisation process. 
-Namely, the RDFS contains the vocabulary part only, while the constraints (cardinalities, datatypes, etc.) are expressed by SHACL based constraints.
+---
 
-# Profile description (PROF)
-The datasets in this package are using PROF vocabulary from W3C to describe the relationship between profiles and their components. The vocabulary is used to define the structure and semantics of the profiles, enabling interoperability and data exchange between different systems and applications.
+## Profile descriptors (PROF)
 
-## From instance data to SHACL validation via PROF
+The descriptors in [`NCP/PROF`](../NCP/PROF) use the [W3C Profiles Vocabulary](https://www.w3.org/TR/dx-prof/). Each one lists a profile's resources and the role each plays: vocabulary, constraints, validation or specification. Tools that need to find the right files for a dataset should start here.
 
-An instance file declares which profile it conforms to via `dcterms:conformsTo` in its `dcat:Dataset` header:
+### Finding the constraints for a dataset
+
+A dataset states which profile it conforms to in its `dcat:Dataset` header:
 
 ```xml
 <dcat:Dataset rdf:about="urn:uuid:...">
@@ -119,60 +164,42 @@ An instance file declares which profile it conforms to via `dcterms:conformsTo` 
 </dcat:Dataset>
 ```
 
-The PROF descriptor for that profile (`NCP/CurrentRelease/PROF/AssessedElement-AP-RDFS2020.rdf`) declares the available resources and their roles:
+The descriptor for that profile ([`AssessedElement-AP-RDFS2020.rdf`](../NCP/PROF/AssessedElement-AP-RDFS2020.rdf)) lists:
 
 ```
-Profile URI (e.g. https://ap.cim4.eu/AssessedElement)
-  │
-  ├─ prof:hasResource (role: vocabulary)
-  │    └─ hasArtifact → AssessedElement-AP-Voc-RDFS2020.rdf
-  │
-  ├─ prof:hasResource (role: constraints)  ← Simple SHACL
-  │    └─ hasArtifact → AssessedElement-AP-Con-Simple-SHACL.ttl
-  │
-  ├─ prof:hasResource (role: constraints)  ← Complex SHACL
-  │    └─ hasArtifact → AssessedElement-AP-Con-Complex-SHACL.ttl
-  │
-  ├─ prof:hasResource (role: validation)   ← Validation SHACL (planned)
-  │    └─ hasArtifact → AssessedElement-AP-Con-Validation-SHACL.ttl
-  │
-  └─ prof:hasResource (role: specification)
-       └─ hasArtifact → AssessedElement_Profile_Specification.pdf
+https://ap.cim4.eu/AssessedElement
+  ├─ role: vocabulary     → AssessedElement-AP-Voc-RDFS2020.rdf
+  ├─ role: constraints    → AssessedElement-AP-Con-Simple-SHACL.ttl
+  ├─ role: constraints    → AssessedElement-AP-Con-Complex-SHACL.ttl
+  ├─ role: constraints    → NC-AP-Con-*-SHACL.ttl, DatasetMetadata-AP-Con-SHACL.ttl
+  ├─ role: validation     → AssessedElement-AP-Con-Validation-SHACL.ttl
+  └─ role: specification  → AssessedElement_Profile_Specification.pdf
 ```
 
-Each constraint resource in the PROF has a URI (e.g. `https://ap-con.cim4.eu/AssessedElement-Simple/2.4`). The corresponding SHACL file declares the same URI as its `owl:versionIRI`:
+Every constraint resource has a URI (e.g. `https://ap-con.cim4.eu/AssessedElement-Simple/2.4`), and the matching SHACL file declares the same URI as its `owl:versionIRI`:
 
 ```turtle
 ae:Ontology rdf:type owl:Ontology ;
-    owl:versionIRI    <https://ap-con.cim4.eu/AssessedElement-Simple/2.4> ;
-    owl:versionInfo   "2.4.0"@en .
+    owl:versionIRI  <https://ap-con.cim4.eu/AssessedElement-Simple/2.4> ;
+    owl:versionInfo "2.4.0"@en .
 ```
 
-There are two approaches to resolve which SHACL rules apply to an instance file:
+There are two ways to find the SHACL files that apply:
 
-1. **Via PROF** — follow the `hasArtifact` URL from the PROF constraint resource to locate the SHACL file
-2. **Via SHACL headers** — load all SHACL files, read each `owl:versionIRI`, and match against the constraint resource URIs declared in the PROF for the profile that the instance conforms to
+1. **Through PROF:** follow the `hasArtifact` URL of each constraint resource.
+2. **Through SHACL headers:** load all SHACL files, read their `owl:versionIRI`, and keep those that match the constraint URIs in the descriptor.
 
-# Constraints
-SHACL based constraints are provided for NC Profiles. These are the files which file name contains “Con-SHACL” or “Con-{xys}-SHACL”, where {xys} indicates the main content. For instance, “Con-Simple-SHACL” indicates that the constraints were derived from RDFS and “Con-Complex-NotSolvedMAS-SHACL” indicates that constraints have manually been produced and are applicable for a model that contains Contingency (CO) and Equipment Reliability (ER) profiles of NCP.
+---
 
-Please, note that constraints automatically generated from the schema are denoted as Simple. The constraints needing some manual expert modifications are denoted as Complex. In case these two scenarios are combined, this is indicated not specifying anything (nor Simple, nor Complex). 
+## Feedback and contributing
 
-There are constraints for cardinalities and datatypes derived from the RDFS, constraints defined in the descriptions of the classes and attributes, constraints defined in IEC 61970-600-1:2021, IEC 61970-600-2:2021, IEC 61970-301 and other related 61970-45x series of profiles and expressed there in plain English text. Note that SHACL based constraints in this folder are serialised in two RDF formats, Turtle and RDF XML plain (no nesting). Originally the constraints were developed in Turtle using Notepad++ as an editor and then converted to RDF XML using [CimPal](https://github.com/griddigit-ci/CimPal) app. 
+- **Bugs and questions:** [open an issue](https://github.com/entsoe/NC-AP/issues) and attach your import or validation log where relevant. You can also email [cim@entsoe.eu](mailto:cim@entsoe.eu).
+- **Contributing:** read [CONTRIBUTING](CONTRIBUTING.adoc) (contributions require a DCO sign-off) and the [Code of Conduct](CODE_OF_CONDUCT.md). See [BRANCHING_RELEASE_STRATEGY](BRANCHING_RELEASE_STRATEGY.adoc) for branches and releases.
+- **Maintainers and roles:** see [MAINTAINERS](MAINTAINERS.adoc). All contributors are listed on the [contributors page](https://github.com/entsoe/NC-AP/graphs/contributors).
+- **Security:** see [SECURITY](SECURITY.md).
 
-The recommended serialisation of SHACL constraints is Turtle as that was the primary serialisation and it is well tested. This is because many constraints rely on SHACL SPARQL method, which is not covered in the draft IEC 61970-501:Ed2, the RDF XML may not represent the desired way of serialisation. However, the resulted RDF XML version was not used or validated in terms of content and should be used with a caution.
+Enhanced versions of earlier releases can be generated on request.
 
-OCL based constraints are not provided. Versions of OCL constraints provided earlier are no longer maintained. Only SHACL constraints will be maintained.
+## Licence
 
-# Application Profiles – File Naming Convention
-Filename shall only be used for human consumption and shall not be processes to decode metadata. Machine interpretation shall use the Manifest file, that includes all the relevant metadata and reference to the dataset artifacts. The datasets are currently included in the sip file but can later be stored in a linked repository. Manifest file will be added as a technical update as soon as it is ready.
-
-Filename convention is linked to the dataset information in the file header.
-< dct:publisher>_<dct:title>_<owl:versionInfo>.<mediaType>
-
-Examples:
-* [61970-301-DiagramLayout-AP-Con-SHACL_v3-0-0.rdf](https://github.com/entsoe/application-profiles-library/blob/main/CGMES/CurrentRelease/RDFS/61970-600-2_DiagramLayout-AP-Voc-RDFS2020.rdf)
-* [61970-600-2-Header-AP-Voc-RDFS2019_v3-0-0.rdf](https://github.com/entsoe/application-profiles-library/blob/main/CGMES/CurrentRelease/RDFS/61970-600-2_Header-AP-Voc-RDFS2019.rdf)
-* [61970-600-2-Operation-AP-Con-Simple-SHACL_v3-0-0.ttl](https://github.com/entsoe/application-profiles-library/blob/main/CGMES/CurrentRelease/SHACL/TTL/61970-600-2_Operation-AP-Con-Simple-SHACL.ttl)
-
-ENTSO-E does not put the publisher in the file name as it is not expected that these artifacts will be republished. 
+Apache License 2.0. See [LICENSE](../LICENSE.txt) and [NOTICE](../NOTICE.txt).
